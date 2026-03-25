@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BlueCherry™ Official</title>
+
+<style>
+body { margin:0; font-family:Segoe UI; background:#f8fafc; transition:0.3s; }
+
+/* HEADER */
+header {
+    display:flex;
+    justify-content:space-between;
+    padding:15px;
+    background:#0a2540;
+    color:white;
+}
+
+.top-right {
+    display:flex;
+    align-items:center;
+}
+
+nav a { margin:10px; color:white; cursor:pointer; }
+
+/* MENU BUTTON */
+.menu-btn {
+    font-size:24px;
+    cursor:pointer;
+    margin-left:15px;
+}
+
+/* SIDE MENU */
+#menu {
+    position:fixed;
+    top:0;
+    right:-300px;
+    width:260px;
+    height:100%;
+    background:#0a2540;
+    color:white;
+    padding:20px;
+    transition:0.3s;
+    z-index:1000;
+}
+
+#menu p { cursor:pointer; margin:10px 0; }
+
+/* SECTIONS */
+section { display:none; padding:40px; }
+.active { display:block; }
+
+/* BUTTON */
+button {
+    padding:10px 15px;
+    background:linear-gradient(45deg,#38bdf8,#f9a8d4);
+    border:none; color:white;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+/* CARD */
+.card {
+    background:white;
+    padding:20px;
+    margin:10px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    color:#0f172a;
+}
+
+/* INPUT */
+input, textarea {
+    display:block;
+    margin:10px 0;
+    padding:10px;
+    width:250px;
+}
+
+/* ERROR */
+.error {
+    color:red;
+    font-size:14px;
+}
+
+/* SUCCESS BOX */
+.success-box {
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:10px;
+}
+
+/* POPUP */
+.popup {
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-box {
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    width:300px;
+}
+
+/* DARK MODE FIX */
+.dark {
+    background:#020617;
+    color:#e2e8f0;
+}
+
+.dark .card {
+    background:#1e293b;
+    color:#e2e8f0;
+}
+
+.dark input,
+.dark textarea {
+    background:#0f172a;
+    color:white;
+    border:1px solid #334155;
+}
+
+.dark .success-box {
+    background:#1e293b;
+    color:white;
+}
+
+.dark .popup-box {
+    background:#1e293b;
+    color:white;
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark p {
+    color:#e2e8f0;
+}
+
+/* FOOTER */
+footer {
+    padding:20px;
+    background:#0a2540;
+    color:white;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>BlueCherry's</h2>
+
+<div class="top-right">
+<nav>
+<a onclick="show('home')">Home</a>
+<a onclick="show('courses')">Packages</a>
+<a onclick="show('signup')">Signup</a>
+<a onclick="show('login')">Login</a>
+<a onclick="show('contact')">Contact</a>
+</nav>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+</div>
+</header>
+
+<!-- SETTINGS MENU -->
+<div id="menu">
+<h3>⚙️ Settings</h3>
+
+<p onclick="toggleCookies()">🍪 Cookies</p>
+<p onclick="toggleNotifications()">🔔 Notifications</p>
+<p onclick="toggleUpdates()">🔄 Live Updates</p>
+<p onclick="toggleTheme()">🌙 Dark Mode</p>
+<p onclick="clearData()">🗑 Clear Cache</p>
+
+<hr>
+
+<p onclick="show('home')">🏠 Home</p>
+<p onclick="show('courses')">📦 Packages</p>
+<p onclick="show('contact')">📞 Contact</p>
+</div>
+
+<!-- HOME -->
+<section id="home" class="active">
+<h1>Welcome to bluebrave6™ 🚀</h1>
+<p>Premium Learning Platform</p>
+<button onclick="show('courses')">Explore Packages</button>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+<h2>Available Packages</h2>
+
+<div class="card">
+<h3>Full Stack Development</h3>
+<p>₹1999</p>
+<button onclick="openPayment()">Enroll</button>
+</div>
+
+<div class="card">
+<h3>Python Mastery</h3>
+<p>₹1499</p>
+<button onclick="openPayment()">Enroll</button>
+</div>
+</section>
+
+<!-- SIGNUP -->
+<section id="signup">
+<h2>Create Account</h2>
+
+<input id="rname" placeholder="Name">
+<div id="nameError" class="error"></div>
+
+<input id="remail" placeholder="Email">
+<div id="emailError" class="error"></div>
+
+<input id="rpass" type="password" placeholder="Password">
+<div id="passError" class="error"></div>
+
+<button onclick="register()">Signup</button>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+<h2>Login</h2>
+
+<input id="lemail" placeholder="Email">
+<div id="loginEmailError" class="error"></div>
+
+<input id="lpass" type="password" placeholder="Password">
+<div id="loginPassError" class="error"></div>
+
+<button onclick="login()">Login</button>
+
+<p style="color:blue;cursor:pointer" onclick="show('forgot')">
+Forgot Password?
+</p>
+</section>
+
+<!-- SUCCESS -->
+<section id="success">
+<div class="success-box">
+<h2>✅ Registration Successful</h2>
+<p>Wait for our team to contact you shortly ⚡</p>
+
+<p>📞 Customer Care: 9000-123-456</p>
+
+<button onclick="alert('Help Center Opening...')">Help Center</button>
+
+<br><br>
+<button onclick="show('login')">Go to Login</button>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Us</h2>
+<p>👤 Moderator: charanbrave</p>
+<p>📞 Contact: 7075600697</p>
+<p>🏢 Company Number: 6006-6969-06</p>
+
+<textarea placeholder="Your message"></textarea>
+<button onclick="alert('Message sent!')">Send</button>
+</section>
+
+<!-- FORGOT -->
+<section id="forgot">
+<h2>Forgot Password</h2>
+<input id="mobile" placeholder="Mobile Number">
+<button onclick="sendOTP()">Send OTP</button>
+</section>
+
+<!-- OTP -->
+<section id="otp">
+<h2>Verify OTP</h2>
+<p id="otpDisplay"></p>
+<input id="otpInput" placeholder="Enter OTP">
+<button onclick="verifyOTP()">Verify</button>
+</section>
+
+<!-- RESET -->
+<section id="reset">
+<h2>Reset Password</h2>
+<input id="newpass" type="password" placeholder="New Password">
+<button onclick="resetPassword()">Update</button>
+</section>
+
+<!-- PAYMENT -->
+<div class="popup" id="pay">
+<div class="popup-box">
+<h3>Payment</h3>
+
+<input id="card" placeholder="Card Number">
+<input id="expiry" placeholder="Expiry">
+<input id="cvv" placeholder="CVV">
+
+<div id="payError" class="error"></div>
+
+<button onclick="payNow()">Pay</button>
+<button onclick="closePay()">Cancel</button>
+</div>
+</div>
+
+<footer>
+<p>bluebrave6™ Official Platform</p>
+<p>Empowering Developers with love  💙</p>
+</footer>
+
+<script>
+
+/* NAVIGATION */
+function show(id){
+    document.querySelectorAll("section").forEach(s=>s.style.display="none");
+    document.getElementById(id).style.display="block";
+}
+
+/* REGISTER */
+function register(){
+    nameError.innerText="";
+    emailError.innerText="";
+    passError.innerText="";
+
+    if(!rname.value.trim()){ nameError.innerText="Name cannot be empty"; return; }
+    if(!remail.value.trim()){ emailError.innerText="Enter email"; return; }
+    if(!rpass.value.trim()){ passError.innerText="Password required"; return; }
+
+    show('success');
+}
+
+/* LOGIN */
+function login(){
+    loginEmailError.innerText="";
+    loginPassError.innerText="";
+
+    if(!lemail.value.trim()){ loginEmailError.innerText="Enter email"; return; }
+    if(!lpass.value.trim()){ loginPassError.innerText="Enter password"; return; }
+
+    alert("Login Successful");
+    show('courses');
+}
+
+/* PAYMENT */
+function openPayment(){ pay.style.display="flex"; }
+function closePay(){ pay.style.display="none"; }
+
+function payNow(){
+    payError.innerText="";
+
+    if(!card.value.trim() || !expiry.value.trim() || !cvv.value.trim()){
+        payError.innerText="Payment declined due to unusual activity";
+        return;
+    }
+
+    alert("Payment Successful 🎉");
+    closePay();
+}
+
+/* OTP */
+let otp="";
+function sendOTP(){
+    if(mobile.value.length<10){ alert("Invalid number"); return; }
+    otp=Math.floor(1000+Math.random()*9000);
+    otpDisplay.innerText="Demo OTP: "+otp;
+    show('otp');
+}
+function verifyOTP(){
+    if(otpInput.value==otp){ show('reset'); }
+    else alert("Wrong OTP");
+}
+function resetPassword(){
+    alert("Password Updated ✅");
+    show('login');
+}
+
+/* MENU */
+function toggleMenu(){
+    menu.style.right = (menu.style.right=="0px") ? "-300px" : "0px";
+}
+
+/* CLOSE MENU */
+document.addEventListener("click", function(e){
+    if(menu.style.right=="0px" &&
+       !menu.contains(e.target) &&
+       !document.querySelector(".menu-btn").contains(e.target)){
+        menu.style.right="-300px";
+    }
+});
+
+/* SETTINGS */
+function toggleCookies(){ alert("Cookies updated 🍪"); }
+function toggleNotifications(){ alert("Notifications toggled 🔔"); }
+function toggleUpdates(){ alert("Live updates enabled 🔄"); }
+function toggleTheme(){ document.body.classList.toggle("dark"); }
+function clearData(){ alert("Cache cleared 🗑"); }
+
+</script>
+
+</body>
+</html>
