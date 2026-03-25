@@ -25,8 +25,130 @@
 </div>
 </header>
 
-<!-- ALL YOUR SECTIONS (NO CHANGE) -->
-<!-- copy everything from your body except script -->
+<div id="menu">
+<h3>⚙️ Settings</h3>
+<p onclick="toggleCookies()">🍪 Cookies</p>
+<p onclick="toggleNotifications()">🔔 Notifications</p>
+<p onclick="toggleUpdates()">🔄 Live Updates</p>
+<p onclick="toggleTheme()">🌙 Dark Mode</p>
+<p onclick="clearData()">🗑 Clear Cache</p>
+<hr>
+<p onclick="show('home')">🏠 Home</p>
+<p onclick="show('courses')">📦 Packages</p>
+<p onclick="show('contact')">📞 Contact</p>
+</div>
+
+<section id="home" class="active">
+<h1>Welcome to bluebrave6™ 🚀</h1>
+<p>Premium Learning Platform</p>
+<button onclick="show('courses')">Explore Packages</button>
+</section>
+
+<section id="courses">
+<h2>Available Packages</h2>
+
+<div class="card">
+<h3>Full Stack Development</h3>
+<p>₹1999</p>
+<button onclick="openPayment()">Enroll</button>
+</div>
+
+<div class="card">
+<h3>Python Mastery</h3>
+<p>₹1499</p>
+<button onclick="openPayment()">Enroll</button>
+</div>
+</section>
+
+<section id="signup">
+<h2>Create Account</h2>
+
+<input id="rname" placeholder="Name">
+<div id="nameError" class="error"></div>
+
+<input id="remail" placeholder="Email">
+<div id="emailError" class="error"></div>
+
+<input id="rpass" type="password" placeholder="Password">
+<div id="passError" class="error"></div>
+
+<button onclick="register()">Signup</button>
+</section>
+
+<section id="login">
+<h2>Login</h2>
+
+<input id="lemail" placeholder="Email">
+<div id="loginEmailError" class="error"></div>
+
+<input id="lpass" type="password" placeholder="Password">
+<div id="loginPassError" class="error"></div>
+
+<button onclick="login()">Login</button>
+
+<p style="color:blue;cursor:pointer" onclick="show('forgot')">
+Forgot Password?
+</p>
+</section>
+
+<section id="success">
+<div class="success-box">
+<h2>✅ Registration Successful</h2>
+<p>Wait for our team to contact you shortly ⚡</p>
+<p>📞 Customer Care: 9000-123-456</p>
+<button onclick="alert('Help Center Opening...')">Help Center</button>
+<br><br>
+<button onclick="show('login')">Go to Login</button>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>👤 Moderator: charanbrave</p>
+<p>📞 Contact: 7075600697</p>
+<p>🏢 Company Number: 6006-6969-06</p>
+<textarea placeholder="Your message"></textarea>
+<button onclick="alert('Message sent!')">Send</button>
+</section>
+
+<section id="forgot">
+<h2>Forgot Password</h2>
+<input id="mobile" placeholder="Mobile Number">
+<button onclick="sendOTP()">Send OTP</button>
+</section>
+
+<section id="otp">
+<h2>Verify OTP</h2>
+<p id="otpDisplay"></p>
+<input id="otpInput" placeholder="Enter OTP">
+<button onclick="verifyOTP()">Verify</button>
+</section>
+
+<section id="reset">
+<h2>Reset Password</h2>
+<input id="newpass" type="password" placeholder="New Password">
+<button onclick="resetPassword()">Update</button>
+</section>
+
+<div class="popup" id="pay">
+<div class="popup-box">
+<h3>Payment</h3>
+
+<input id="card" placeholder="Card Number">
+<input id="expiry" placeholder="Expiry">
+<input id="cvv" placeholder="CVV">
+
+<div id="payError" class="error"></div>
+
+<button onclick="payNow()">Pay</button>
+<button onclick="closePay()">Cancel</button>
+</div>
+</div>
+
+<footer>
+<p>bluebrave6™ Official Platform</p>
+<p>Empowering Developers with love 💙</p>
+</footer>
 
 <script src="script.js"></script>
 
