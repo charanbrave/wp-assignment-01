@@ -3,406 +3,823 @@
 <head>
 <meta charset="UTF-8">
 <title>BlueCherry™ Official</title>
-
 <style>
-body { margin:0; font-family:Segoe UI; background:#f8fafc; transition:0.3s; }
-
-/* HEADER */
-header {
-    display:flex;
-    justify-content:space-between;
-    padding:15px;
-    background:#0a2540;
-    color:white;
-}
-
-.top-right {
-    display:flex;
-    align-items:center;
-}
-
-nav a { margin:10px; color:white; cursor:pointer; }
-
-/* MENU BUTTON */
-.menu-btn {
-    font-size:24px;
-    cursor:pointer;
-    margin-left:15px;
-}
-
-/* SIDE MENU */
-#menu {
-    position:fixed;
-    top:0;
-    right:-300px;
-    width:260px;
-    height:100%;
-    background:#0a2540;
-    color:white;
-    padding:20px;
-    transition:0.3s;
-    z-index:1000;
-}
-
-#menu p { cursor:pointer; margin:10px 0; }
-
-/* SECTIONS */
-section { display:none; padding:40px; }
-.active { display:block; }
-
-/* BUTTON */
-button {
-    padding:10px 15px;
-    background:linear-gradient(45deg,#38bdf8,#f9a8d4);
-    border:none; color:white;
-    cursor:pointer;
-    border-radius:6px;
-}
-
-/* CARD */
-.card {
-    background:white;
-    padding:20px;
-    margin:10px;
-    border-radius:10px;
-    box-shadow:0 3px 10px rgba(0,0,0,0.1);
-    color:#0f172a;
-}
-
-/* INPUT */
-input, textarea {
-    display:block;
-    margin:10px 0;
-    padding:10px;
-    width:250px;
-}
-
-/* ERROR */
-.error {
-    color:red;
-    font-size:14px;
-}
-
-/* SUCCESS BOX */
-.success-box {
-    text-align:center;
-    background:white;
-    padding:40px;
-    border-radius:10px;
-}
-
-/* POPUP */
-.popup {
-    position:fixed;
-    top:0; left:0;
-    width:100%; height:100%;
-    background:rgba(0,0,0,0.5);
-    display:none;
-    justify-content:center;
-    align-items:center;
-}
-
-.popup-box {
-    background:white;
-    padding:20px;
-    border-radius:10px;
-    width:300px;
-}
-
-/* DARK MODE FIX */
-.dark {
-    background:#020617;
-    color:#e2e8f0;
-}
-
-.dark .card {
-    background:#1e293b;
-    color:#e2e8f0;
-}
-
-.dark input,
-.dark textarea {
-    background:#0f172a;
-    color:white;
-    border:1px solid #334155;
-}
-
-.dark .success-box {
-    background:#1e293b;
-    color:white;
-}
-
-.dark .popup-box {
-    background:#1e293b;
-    color:white;
-}
-
-.dark h1,
-.dark h2,
-.dark h3,
-.dark p {
-    color:#e2e8f0;
-}
-
-/* FOOTER */
-footer {
-    padding:20px;
-    background:#0a2540;
-    color:white;
-    text-align:center;
-}
+    :root {
+        --accent: linear-gradient(45deg, #38bdf8, #f9a8d4);
+    }
+    
+    body { 
+        margin:0; 
+        font-family:Segoe UI; 
+        background:#f8fafc; 
+        transition:0.3s; 
+        overflow-x: hidden;
+    }
+    
+    /* HEADER with animated coding background */
+    header {
+        display:flex;
+        justify-content:space-between;
+        padding:15px 30px;
+        background: linear-gradient(rgba(10, 37, 64, 0.95), rgba(10, 37, 64, 0.95)), url('programmers dp 🙂.jpg');
+        background-size: cover;
+        background-position: center;
+        color:white;
+        position: relative;
+        box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+    }
+    
+    /* Animated header glow */
+    header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+        animation: headerGlow 8s infinite linear;
+        pointer-events: none;
+        z-index: -1;
+    }
+    
+    @keyframes headerGlow {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    .top-right {
+        display:flex;
+        align-items:center;
+        gap: 15px;
+    }
+    
+    nav a { 
+        margin:10px 15px; 
+        color:white; 
+        cursor:pointer; 
+        position: relative;
+        transition: 0.3s;
+    }
+    
+    nav a:hover {
+        color: #38bdf8;
+    }
+    
+    nav a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -2px;
+        left: 0;
+        background: #38bdf8;
+        transition: 0.3s;
+    }
+    
+    nav a:hover::after {
+        width: 100%;
+    }
+    
+    /* MENU BUTTON with pulse */
+    .menu-btn {
+        font-size:24px;
+        cursor:pointer;
+        margin-left:15px;
+        transition: 0.3s;
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.15); }
+    }
+    
+    /* SIDE MENU */
+    #menu {
+        position:fixed;
+        top:0;
+        right:-300px;
+        width:260px;
+        height:100%;
+        background:#0a2540;
+        color:white;
+        padding:20px;
+        transition:0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        z-index:1000;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    }
+    
+    #menu p { 
+        cursor:pointer; 
+        margin:15px 0; 
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    #menu p:hover {
+        transform: translateX(10px);
+        color: #38bdf8;
+    }
+    
+    /* SECTIONS with beautiful backgrounds + live animations */
+    section { 
+        display:none; 
+        padding:80px 40px; 
+        min-height: 100vh;
+        position: relative;
+    }
+    
+    .active { 
+        display:block; 
+        animation: sectionFadeIn 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    }
+    
+    @keyframes sectionFadeIn {
+        0% {
+            opacity: 0;
+            transform: translateY(60px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* Live background overlays for readability */
+    #home {
+        background: linear-gradient(rgba(10, 37, 64, 0.45), rgba(10, 37, 64, 0.45)), url('home.jpg.jpg');
+        background-size: cover;
+        background-position: center;
+        color: white;
+    }
+    
+    #courses {
+        background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('packages.jpg');
+        background-size: cover;
+        background-position: center;
+        color: white;
+    }
+    
+    #signup {
+        background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('signup.jpg.jpg');
+        background-size: cover;
+        background-position: center;
+        color: white;
+    }
+    
+    #login {
+        background: linear-gradient(rgba(0, 30, 0, 0.85), rgba(0, 30, 0, 0.85)), url('login.jpg.jpg');
+        background-size: cover;
+        background-position: center;
+        color: #00ff9d;
+    }
+    
+    #contact {
+        background: linear-gradient(rgba(0, 20, 50, 0.8), rgba(0, 20, 50, 0.8)), url('contact.jpg.jpg');
+        background-size: cover;
+        background-position: center;
+        color: white;
+    }
+    
+    #success, #forgot, #otp, #reset {
+        background: linear-gradient(rgba(10, 37, 64, 0.9), rgba(10, 37, 64, 0.9)), url('download.jpg');
+        background-size: cover;
+        background-position: center;
+        color: white;
+    }
+    
+    /* Card styling with glass effect */
+    .card {
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(12px);
+        padding:25px;
+        margin:20px;
+        border-radius:16px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: white;
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    
+    .card:hover {
+        transform: translateY(-12px) scale(1.03);
+        box-shadow: 0 20px 40px rgba(56, 189, 248, 0.4);
+    }
+    
+    /* Button with live gradient animation */
+    button {
+        padding:14px 28px;
+        background: var(--accent);
+        border:none; 
+        color:white;
+        cursor:pointer;
+        border-radius:50px;
+        font-weight: 600;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 30px rgba(56, 189, 248, 0.4);
+    }
+    
+    button::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 40%;
+        height: 300%;
+        background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+        transform: skewX(-25deg);
+        animation: shimmer 4s infinite linear;
+    }
+    
+    @keyframes shimmer {
+        100% { transform: translateX(300%); }
+    }
+    
+    button:hover {
+        transform: scale(1.08) translateY(-4px);
+        box-shadow: 0 20px 40px rgba(249, 168, 212, 0.6);
+    }
+    
+    /* INPUT with neon glow */
+    input, textarea {
+        display:block;
+        margin:18px 0;
+        padding:14px 20px;
+        width:100%;
+        max-width: 380px;
+        background: rgba(255,255,255,0.12);
+        color: white;
+        border: 2px solid rgba(255,255,255,0.3);
+        border-radius: 12px;
+        transition: 0.3s;
+        font-size: 16px;
+    }
+    
+    input:focus, textarea:focus {
+        outline: none;
+        border-color: #38bdf8;
+        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.3);
+        transform: scale(1.02);
+    }
+    
+    /* ERROR */
+    .error {
+        color:#ff6b6b;
+        font-size:14px;
+        margin-top: -8px;
+        margin-bottom: 12px;
+        animation: errorShake 0.4s ease;
+    }
+    
+    @keyframes errorShake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-6px); }
+        75% { transform: translateX(6px); }
+    }
+    
+    /* SUCCESS BOX with scale animation */
+    .success-box {
+        text-align:center;
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(16px);
+        padding:60px 40px;
+        border-radius:24px;
+        max-width: 520px;
+        margin: 0 auto;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+    
+    @keyframes successPop {
+        0% { transform: scale(0.6); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    
+    /* POPUP */
+    .popup {
+        position:fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background:rgba(0,0,0,0.7);
+        display:none;
+        justify-content:center;
+        align-items:center;
+        z-index: 9999;
+        animation: popupFade 0.3s ease;
+    }
+    
+    .popup-box {
+        background: rgba(255,255,255,0.95);
+        padding:30px;
+        border-radius:20px;
+        width:380px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        animation: popupScale 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+    
+    /* Dark mode enhancements */
+    .dark {
+        background:#020617;
+    }
+    
+    .dark .card, .dark .success-box, .dark .popup-box {
+        background: rgba(30, 41, 59, 0.95);
+        color: #e2e8f0;
+    }
+    
+    /* FOOTER */
+    footer {
+        padding:30px;
+        background:#0a2540;
+        color:white;
+        text-align:center;
+        position: relative;
+    }
+    
+    /* Canvas for confetti */
+    #confetti-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 10000;
+    }
 </style>
 </head>
-
 <body>
-
 <header>
-<h2>BlueCherry's</h2>
-
-<div class="top-right">
-<nav>
-<a onclick="show('home')">Home</a>
-<a onclick="show('courses')">Packages</a>
-<a onclick="show('signup')">Signup</a>
-<a onclick="show('login')">Login</a>
-<a onclick="show('contact')">Contact</a>
-</nav>
-
-<div class="menu-btn" onclick="toggleMenu()">☰</div>
-</div>
+    <h2 style="margin:0; font-size:28px; display:flex; align-items:center; gap:8px;">
+        <span style="color:#38bdf8;">BlueCherry™</span>
+    </h2>
+    <div class="top-right">
+        <nav>
+            <a onclick="show('home')">Home</a>
+            <a onclick="show('courses')">Packages</a>
+            <a onclick="show('signup')">Signup</a>
+            <a onclick="show('login')">Login</a>
+            <a onclick="show('contact')">Contact</a>
+        </nav>
+        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    </div>
 </header>
 
 <!-- SETTINGS MENU -->
 <div id="menu">
-<h3>⚙️ Settings</h3>
-
-<p onclick="toggleCookies()">🍪 Cookies</p>
-<p onclick="toggleNotifications()">🔔 Notifications</p>
-<p onclick="toggleUpdates()">🔄 Live Updates</p>
-<p onclick="toggleTheme()">🌙 Dark Mode</p>
-<p onclick="clearData()">🗑 Clear Cache</p>
-
-<hr>
-
-<p onclick="show('home')">🏠 Home</p>
-<p onclick="show('courses')">📦 Packages</p>
-<p onclick="show('contact')">📞 Contact</p>
+    <h3 style="margin-top:0; color:#38bdf8;">⚙️ Settings</h3>
+    <p onclick="toggleCookies()">🍪 Cookies</p>
+    <p onclick="toggleNotifications()">🔔 Notifications</p>
+    <p onclick="toggleUpdates()">🔄 Live Updates</p>
+    <p onclick="toggleTheme()">🌙 Dark Mode</p>
+    <p onclick="clearData()">🗑 Clear Cache</p>
+    <hr style="border-color:#334155;">
+    <p onclick="show('home')">🏠 Home</p>
+    <p onclick="show('courses')">📦 Packages</p>
+    <p onclick="show('contact')">📞 Contact</p>
 </div>
 
 <!-- HOME -->
 <section id="home" class="active">
-<h1>Welcome to bluebrave6™ 🚀</h1>
-<p>Premium Learning Platform</p>
-<button onclick="show('courses')">Explore Packages</button>
+    <div style="max-width:1100px; margin:0 auto; text-align:center;">
+        <h1 style="font-size:3.8rem; margin:0 0 20px; text-shadow: 0 10px 30px rgba(56,189,248,0.5);">Welcome to BlueCherry™ 🚀</h1>
+        <p style="font-size:1.6rem; max-width:700px; margin:0 auto 40px; opacity:0.95;">Premium Learning Platform for Future Developers</p>
+        <button onclick="show('courses')" style="font-size:1.3rem; padding:18px 42px;">Explore Packages →</button>
+        
+        <!-- Live animated tagline -->
+        <div id="live-tagline" style="margin-top:80px; font-size:1.1rem; opacity:0.8; letter-spacing:3px;"></div>
+    </div>
 </section>
 
-<!-- COURSES -->
+<!-- COURSES / PACKAGES -->
 <section id="courses">
-<h2>Available Packages</h2>
-
-<div class="card">
-<h3>Full Stack Development</h3>
-<p>₹1999</p>
-<button onclick="openPayment()">Enroll</button>
-</div>
-
-<div class="card">
-<h3>Python Mastery</h3>
-<p>₹1499</p>
-<button onclick="openPayment()">Enroll</button>
-</div>
+    <h2 style="text-align:center; margin-bottom:40px; font-size:2.5rem; text-shadow: 0 5px 15px rgba(0,0,0,0.4);">Available Packages</h2>
+    <div style="max-width:1100px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:center; gap:30px;">
+        <div class="card">
+            <h3>Full Stack Development</h3>
+            <p style="font-size:2rem; margin:12px 0; color:#38bdf8;">₹1999</p>
+            <button onclick="openPayment()">Enroll Now</button>
+        </div>
+        <div class="card">
+            <h3>Python Mastery</h3>
+            <p style="font-size:2rem; margin:12px 0; color:#38bdf8;">₹1499</p>
+            <button onclick="openPayment()">Enroll Now</button>
+        </div>
+    </div>
 </section>
 
 <!-- SIGNUP -->
 <section id="signup">
-<h2>Create Account</h2>
-
-<input id="rname" placeholder="Name">
-<div id="nameError" class="error"></div>
-
-<input id="remail" placeholder="Email">
-<div id="emailError" class="error"></div>
-
-<input id="rpass" type="password" placeholder="Password">
-<div id="passError" class="error"></div>
-
-<button onclick="register()">Signup</button>
+    <h2 style="text-align:center; margin-bottom:30px; font-size:2.5rem;">Create Your Account</h2>
+    <div style="max-width:420px; margin:0 auto;">
+        <input id="rname" placeholder="Full Name">
+        <div id="nameError" class="error"></div>
+        
+        <input id="remail" placeholder="Email Address">
+        <div id="emailError" class="error"></div>
+        
+        <input id="rpass" type="password" placeholder="Create Password">
+        <div id="passError" class="error"></div>
+        
+        <button onclick="register()" style="width:100%; margin-top:20px;">Join BlueCherry™</button>
+    </div>
 </section>
 
 <!-- LOGIN -->
 <section id="login">
-<h2>Login</h2>
-
-<input id="lemail" placeholder="Email">
-<div id="loginEmailError" class="error"></div>
-
-<input id="lpass" type="password" placeholder="Password">
-<div id="loginPassError" class="error"></div>
-
-<button onclick="login()">Login</button>
-
-<p style="color:blue;cursor:pointer" onclick="show('forgot')">
-Forgot Password?
-</p>
+    <h2 style="text-align:center; margin-bottom:30px; font-size:2.5rem; color:#00ff9d;">Welcome Back, Coder 👾</h2>
+    <div style="max-width:420px; margin:0 auto;">
+        <input id="lemail" placeholder="Email Address">
+        <div id="loginEmailError" class="error"></div>
+        
+        <input id="lpass" type="password" placeholder="Password">
+        <div id="loginPassError" class="error"></div>
+        
+        <button onclick="login()" style="width:100%; margin-top:20px;">Login Securely</button>
+        
+        <p style="color:#00ff9d; text-align:center; margin-top:20px; cursor:pointer; text-decoration:underline;" onclick="show('forgot')">
+            Forgot Password?
+        </p>
+    </div>
 </section>
 
 <!-- SUCCESS -->
 <section id="success">
-<div class="success-box">
-<h2>✅ Registration Successful</h2>
-<p>Wait for our team to contact you shortly ⚡</p>
-
-<p>📞 Customer Care: 9000-123-456</p>
-
-<button onclick="alert('Help Center Opening...')">Help Center</button>
-
-<br><br>
-<button onclick="show('login')">Go to Login</button>
-</div>
+    <div class="success-box">
+        <h2 style="color:#38bdf8;">✅ Registration Successful!</h2>
+        <p style="font-size:1.3rem;">Our team will contact you shortly ⚡</p>
+        <p style="margin:20px 0;">📞 Customer Care: 9000-123-456</p>
+        <button onclick="launchConfetti(); alert('Help Center Opening...')">Help Center</button>
+        <br><br>
+        <button onclick="show('login')">Continue to Login →</button>
+    </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
-<h2>Contact Us</h2>
-<p>👤 Moderator: charanbrave</p>
-<p>📞 Contact: 7075600697</p>
-<p>🏢 Company Number: 6006-6969-06</p>
-
-<textarea placeholder="Your message"></textarea>
-<button onclick="alert('Message sent!')">Send</button>
+    <h2 style="text-align:center; margin-bottom:40px; font-size:2.5rem;">Get in Touch</h2>
+    <div style="max-width:700px; margin:0 auto; text-align:center;">
+        <p style="font-size:1.4rem; margin:10px 0;">👤 Moderator: charanbrave</p>
+        <p style="font-size:1.4rem; margin:10px 0;">📞 Contact: 7075600697</p>
+        <p style="font-size:1.4rem; margin:20px 0;">🏢 Company: 6006-6969-06</p>
+        
+        <textarea id="message" placeholder="Write your message here... 💬" style="width:100%; max-width:600px; height:180px; resize:vertical;"></textarea>
+        <button onclick="sendMessage()" style="margin-top:20px;">Send Message</button>
+    </div>
 </section>
 
 <!-- FORGOT -->
 <section id="forgot">
-<h2>Forgot Password</h2>
-<input id="mobile" placeholder="Mobile Number">
-<button onclick="sendOTP()">Send OTP</button>
+    <h2 style="text-align:center;">Forgot Password?</h2>
+    <div style="max-width:420px; margin:60px auto 0;">
+        <input id="mobile" placeholder="Enter Mobile Number">
+        <button onclick="sendOTP()" style="width:100%;">Send OTP</button>
+    </div>
 </section>
 
 <!-- OTP -->
 <section id="otp">
-<h2>Verify OTP</h2>
-<p id="otpDisplay"></p>
-<input id="otpInput" placeholder="Enter OTP">
-<button onclick="verifyOTP()">Verify</button>
+    <h2 style="text-align:center;">Verify OTP</h2>
+    <p id="otpDisplay" style="text-align:center; font-size:1.4rem; margin:30px 0; font-family:monospace;"></p>
+    <div style="max-width:420px; margin:0 auto;">
+        <input id="otpInput" placeholder="Enter 4-digit OTP" maxlength="4">
+        <button onclick="verifyOTP()" style="width:100%;">Verify OTP</button>
+    </div>
 </section>
 
 <!-- RESET -->
 <section id="reset">
-<h2>Reset Password</h2>
-<input id="newpass" type="password" placeholder="New Password">
-<button onclick="resetPassword()">Update</button>
+    <h2 style="text-align:center;">Reset Password</h2>
+    <div style="max-width:420px; margin:60px auto 0;">
+        <input id="newpass" type="password" placeholder="New Password">
+        <button onclick="resetPassword()" style="width:100%;">Update Password</button>
+    </div>
 </section>
 
-<!-- PAYMENT -->
+<!-- PAYMENT POPUP -->
 <div class="popup" id="pay">
-<div class="popup-box">
-<h3>Payment</h3>
-
-<input id="card" placeholder="Card Number">
-<input id="expiry" placeholder="Expiry">
-<input id="cvv" placeholder="CVV">
-
-<div id="payError" class="error"></div>
-
-<button onclick="payNow()">Pay</button>
-<button onclick="closePay()">Cancel</button>
-</div>
+    <div class="popup-box">
+        <h3 style="text-align:center; margin-bottom:20px;">Secure Payment</h3>
+        <input id="card" placeholder="Card Number (4242 4242 4242 4242)">
+        <input id="expiry" placeholder="MM/YY">
+        <input id="cvv" placeholder="CVV" maxlength="4">
+        <div id="payError" class="error"></div>
+        <button onclick="payNow()" style="width:100%; margin-top:15px;">Pay ₹1999</button>
+        <button onclick="closePay()" style="width:100%; background:#64748b; margin-top:10px;">Cancel</button>
+    </div>
 </div>
 
 <footer>
-<p>bluebrave6™ Official Platform</p>
-<p>Empowering Developers with love  💙</p>
+    <p>bluebrave6™ Official Platform • Empowering Developers with love 💙</p>
+    <p id="live-clock" style="font-size:0.9rem; opacity:0.7; margin-top:10px;"></p>
 </footer>
 
 <script>
+// Global element references (fixed original broken JS)
+let rnameEl, remailEl, rpassEl, nameErrorEl, emailErrorEl, passErrorEl;
+let lemailEl, lpassEl, loginEmailErrorEl, loginPassErrorEl;
+let mobileEl, otpDisplayEl, otpInputEl;
+let newpassEl, cardEl, expiryEl, cvvEl, payErrorEl;
+let menuEl, payEl;
 
-/* NAVIGATION */
-function show(id){
-    document.querySelectorAll("section").forEach(s=>s.style.display="none");
-    document.getElementById(id).style.display="block";
+// Initialize elements when DOM is ready
+function initElements() {
+    rnameEl = document.getElementById('rname');
+    remailEl = document.getElementById('remail');
+    rpassEl = document.getElementById('rpass');
+    nameErrorEl = document.getElementById('nameError');
+    emailErrorEl = document.getElementById('emailError');
+    passErrorEl = document.getElementById('passError');
+    
+    lemailEl = document.getElementById('lemail');
+    lpassEl = document.getElementById('lpass');
+    loginEmailErrorEl = document.getElementById('loginEmailError');
+    loginPassErrorEl = document.getElementById('loginPassError');
+    
+    mobileEl = document.getElementById('mobile');
+    otpDisplayEl = document.getElementById('otpDisplay');
+    otpInputEl = document.getElementById('otpInput');
+    
+    newpassEl = document.getElementById('newpass');
+    cardEl = document.getElementById('card');
+    expiryEl = document.getElementById('expiry');
+    cvvEl = document.getElementById('cvv');
+    payErrorEl = document.getElementById('payError');
+    
+    menuEl = document.getElementById('menu');
+    payEl = document.getElementById('pay');
 }
 
-/* REGISTER */
-function register(){
-    nameError.innerText="";
-    emailError.innerText="";
-    passError.innerText="";
+// NAVIGATION with smooth animation
+function show(id) {
+    document.querySelectorAll("section").forEach(s => {
+        s.style.display = "none";
+        s.classList.remove('active');
+    });
+    
+    const target = document.getElementById(id);
+    if (target) {
+        target.style.display = "block";
+        // Force reflow for animation
+        void target.offsetWidth;
+        target.classList.add('active');
+    }
+}
 
-    if(!rname.value.trim()){ nameError.innerText="Name cannot be empty"; return; }
-    if(!remail.value.trim()){ emailError.innerText="Enter email"; return; }
-    if(!rpass.value.trim()){ passError.innerText="Password required"; return; }
+// Beautiful Confetti Animation (live JS effect)
+function launchConfetti() {
+    const canvas = document.createElement('canvas');
+    canvas.id = 'confetti-canvas';
+    document.body.appendChild(canvas);
+    
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    const particles = [];
+    const colors = ['#38bdf8', '#f9a8d4', '#a78bfa', '#4ade80', '#fb923c'];
+    
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height * -1;
+            this.size = Math.random() * 14 + 6;
+            this.speedY = Math.random() * 8 + 5;
+            this.speedX = Math.random() * 4 - 2;
+            this.color = colors[Math.floor(Math.random() * colors.length)];
+            this.angle = Math.random() * Math.PI * 2;
+            this.rotationSpeed = Math.random() * 0.1 - 0.05;
+            this.shape = Math.random() > 0.5 ? 'circle' : 'rect';
+        }
+        
+        update() {
+            this.y += this.speedY;
+            this.x += this.speedX;
+            this.angle += this.rotationSpeed;
+            this.speedY += 0.08; // gravity
+        }
+        
+        draw() {
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            ctx.rotate(this.angle);
+            ctx.fillStyle = this.color;
+            if (this.shape === 'circle') {
+                ctx.beginPath();
+                ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+            }
+            ctx.restore();
+        }
+    }
+    
+    for (let i = 0; i < 180; i++) {
+        particles.push(new Particle());
+    }
+    
+    let frame = 0;
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.update();
+            p.draw();
+            
+            if (p.y > canvas.height + 50) {
+                particles.splice(i, 1);
+            }
+        }
+        
+        frame++;
+        if (particles.length > 0 && frame < 280) {
+            requestAnimationFrame(animate);
+        } else {
+            canvas.remove();
+        }
+    }
+    
+    animate();
+    
+    // Extra burst
+    setTimeout(() => {
+        if (particles.length > 0) launchConfetti();
+    }, 600);
+}
 
+// REGISTER with validation + confetti
+function register() {
+    initElements();
+    nameErrorEl.innerText = "";
+    emailErrorEl.innerText = "";
+    passErrorEl.innerText = "";
+    
+    if (!rnameEl.value.trim()) { nameErrorEl.innerText = "Name cannot be empty"; return; }
+    if (!remailEl.value.trim()) { emailErrorEl.innerText = "Enter a valid email"; return; }
+    if (!rpassEl.value.trim()) { passErrorEl.innerText = "Password is required"; return; }
+    
     show('success');
+    launchConfetti(); // Live celebration!
 }
 
-/* LOGIN */
-function login(){
-    loginEmailError.innerText="";
-    loginPassError.innerText="";
-
-    if(!lemail.value.trim()){ loginEmailError.innerText="Enter email"; return; }
-    if(!lpass.value.trim()){ loginPassError.innerText="Enter password"; return; }
-
-    alert("Login Successful");
+// LOGIN
+function login() {
+    initElements();
+    loginEmailErrorEl.innerText = "";
+    loginPassErrorEl.innerText = "";
+    
+    if (!lemailEl.value.trim()) { loginEmailErrorEl.innerText = "Enter email"; return; }
+    if (!lpassEl.value.trim()) { loginPassErrorEl.innerText = "Enter password"; return; }
+    
+    alert("🎉 Login Successful! Welcome back to BlueCherry™");
     show('courses');
 }
 
-/* PAYMENT */
-function openPayment(){ pay.style.display="flex"; }
-function closePay(){ pay.style.display="none"; }
+// PAYMENT
+function openPayment() {
+    initElements();
+    payEl.style.display = "flex";
+}
 
-function payNow(){
-    payError.innerText="";
+function closePay() {
+    initElements();
+    payEl.style.display = "none";
+}
 
-    if(!card.value.trim() || !expiry.value.trim() || !cvv.value.trim()){
-        payError.innerText="Payment declined due to unusual activity";
+function payNow() {
+    initElements();
+    payErrorEl.innerText = "";
+    
+    if (!cardEl.value.trim() || !expiryEl.value.trim() || !cvvEl.value.trim()) {
+        payErrorEl.innerText = "Payment declined due to unusual activity";
         return;
     }
-
-    alert("Payment Successful 🎉");
+    
     closePay();
+    alert("🎟️ Payment Successful! Welcome to the course 🚀");
+    launchConfetti(); // Live payment celebration
 }
 
-/* OTP */
-let otp="";
-function sendOTP(){
-    if(mobile.value.length<10){ alert("Invalid number"); return; }
-    otp=Math.floor(1000+Math.random()*9000);
-    otpDisplay.innerText="Demo OTP: "+otp;
+// OTP FLOW
+let currentOTP = "";
+
+function sendOTP() {
+    initElements();
+    if (mobileEl.value.length < 10) {
+        alert("❌ Invalid mobile number");
+        return;
+    }
+    currentOTP = Math.floor(1000 + Math.random() * 9000).toString();
+    otpDisplayEl.innerHTML = `✅ Demo OTP: <strong style="font-size:2rem; color:#38bdf8;">${currentOTP}</strong><br><small>(For demo purposes only)</small>`;
     show('otp');
 }
-function verifyOTP(){
-    if(otpInput.value==otp){ show('reset'); }
-    else alert("Wrong OTP");
+
+function verifyOTP() {
+    initElements();
+    if (otpInputEl.value === currentOTP) {
+        show('reset');
+    } else {
+        alert("❌ Wrong OTP – try again!");
+    }
 }
-function resetPassword(){
-    alert("Password Updated ✅");
+
+function resetPassword() {
+    initElements();
+    if (newpassEl.value.trim().length < 6) {
+        alert("Password must be at least 6 characters");
+        return;
+    }
+    alert("✅ Password Updated Successfully!");
     show('login');
 }
 
-/* MENU */
-function toggleMenu(){
-    menu.style.right = (menu.style.right=="0px") ? "-300px" : "0px";
+// MENU
+function toggleMenu() {
+    initElements();
+    if (menuEl.style.right === "0px") {
+        menuEl.style.right = "-300px";
+    } else {
+        menuEl.style.right = "0px";
+    }
 }
 
-/* CLOSE MENU */
-document.addEventListener("click", function(e){
-    if(menu.style.right=="0px" &&
-       !menu.contains(e.target) &&
-       !document.querySelector(".menu-btn").contains(e.target)){
-        menu.style.right="-300px";
+// Close menu when clicking outside
+document.addEventListener("click", function(e) {
+    initElements();
+    if (menuEl.style.right === "0px" && 
+        !menuEl.contains(e.target) && 
+        !document.querySelector(".menu-btn").contains(e.target)) {
+        menuEl.style.right = "-300px";
     }
 });
 
-/* SETTINGS */
-function toggleCookies(){ alert("Cookies updated 🍪"); }
-function toggleNotifications(){ alert("Notifications toggled 🔔"); }
-function toggleUpdates(){ alert("Live updates enabled 🔄"); }
-function toggleTheme(){ document.body.classList.toggle("dark"); }
-function clearData(){ alert("Cache cleared 🗑"); }
+// SETTINGS
+function toggleCookies() { alert("🍪 Cookies preferences updated!"); }
+function toggleNotifications() { alert("🔔 Notifications enabled with live push!"); }
+function toggleUpdates() { alert("🔄 Live course updates activated!"); }
+function toggleTheme() { 
+    document.body.classList.toggle("color-scheme-dark"); 
+    alert("🌙 Dark Mode toggled – enjoy the coding vibe!");
+}
+function clearData() { alert("🗑 Cache cleared. Fresh start!"); }
 
+// Contact message with animation
+function sendMessage() {
+    const msg = document.getElementById('message').value;
+    if (msg.trim() === "") {
+        alert("Please write something before sending 💬");
+        return;
+    }
+    alert("📨 Message sent successfully! Our team will reply soon.");
+    document.getElementById('message').value = "";
+    launchConfetti();
+}
+
+// Live clock in footer
+function startLiveClock() {
+    const clockEl = document.getElementById('live-clock');
+    setInterval(() => {
+        const now = new Date();
+        const time = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        clockEl.textContent = `🕒 Live: ${time} • Hyderabad, India`;
+    }, 1000);
+}
+
+// Live animated tagline on home
+function animateTagline() {
+    const tagline = document.getElementById('live-tagline');
+    const phrases = [
+        "CODE • CREATE • CONQUER",
+        "LEVEL UP YOUR SKILLS",
+        "JOIN 10,000+ DEVELOPERS",
+        "BUILD THE FUTURE TODAY"
+    ];
+    let i = 0;
+    setInterval(() => {
+        tagline.style.opacity = 0;
+        setTimeout(() => {
+            tagline.textContent = phrases[i];
+            tagline.style.opacity = 1;
+            i = (i + 1) % phrases.length;
+        }, 400);
+    }, 2800);
+}
+
+// Initialize everything
+window.onload = function() {
+    initElements();
+    startLiveClock();
+    animateTagline();
+    
+    console.log('%c🚀 BlueCherry™ website loaded with beautiful backgrounds + live animations!', 'color:#38bdf8; font-size:14px; font-weight:bold');
+};
 </script>
-
 </body>
 </html>
